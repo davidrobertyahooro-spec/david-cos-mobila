@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Cos - Mobilă la Comandă & Design Interior</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0d9488;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --light-bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header / Navbar */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #ffffff !important;
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 75px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f766e 100%);
+            color: #ffffff;
+            padding: 100px 24px 120px 24px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, transparent 60%);
+            animation: pulse 8s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.2);
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            color: #38bdf8;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            margin-bottom: 35px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #0d9488);
+            color: #ffffff;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(37, 99, 235, 0.5);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-3px);
+        }
+
+        /* Global Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto 50px auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 32px 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #f1f5f9;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.12);
+            border-color: rgba(37, 99, 235, 0.3);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            color: var(--primary);
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Products Showcase Cards */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+        }
+
+        .product-header {
+            padding: 24px;
+            color: #ffffff;
+        }
+
+        .card-bg-1 { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+        .card-bg-2 { background: linear-gradient(135deg, #0d9488, #14b8a6); }
+        .card-bg-3 { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+        .card-bg-4 { background: linear-gradient(135deg, #ea580c, #f97316); }
+
+        .product-header h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .product-body {
+            padding: 24px;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .product-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-features li::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .card-action-btn {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            color: var(--dark);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .card-action-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        /* Interactive Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        /* Contact Form */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Contact Section Box */
+        .contact-box {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            border-radius: 24px;
+            padding: 60px 40px;
+            color: #ffffff;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-box h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .contact-box p {
+            color: #94a3b8;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #10b981;
+            color: #ffffff;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 3000;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Footer */
+        footer {
+            background: #090d16;
+            color: #64748b;
+            padding: 40px 24px;
+            text-align: center;
+            border-top: 1px solid #1e293b;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .contact-box { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">DAVID <span>COS</span></a>
+            <ul class="nav-links">
+                <li><a href="#acasa">Acasă</a></li>
+                <li><a href="#servicii">Servicii</a></li>
+                <li><a href="#produse">Produse</a></li>
+                <li><a href="#despre">Despre Noi</a></li>
+                <li><a href="#contact" class="nav-btn">Cere Oferta</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="acasa">
+        <div class="hero-content">
+            <span class="badge">Mobilier Premium La Comandă</span>
+            <h1>Transformăm Viziunea Ta În Mobilă De Calitate</h1>
+            <p>Proiectăm și executăm mobilier personalizat din PAL, MDF și lemn masiv. Calitate garantată, design modern și montaj profesionist.</p>
+            <div class="hero-btns">
+                <button class="btn btn-primary" onclick="openModal('Consultanta Generala')">
+                    ⚡ Cere Oferta Rapidă
+                </button>
+                <a href="#produse" class="btn btn-outline">
+                    📂 Vezi Categoriile
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicii Section -->
+    <section class="container" id="servicii">
+        <div class="section-header">
+            <h2>Cum Lucrăm Pentru Tine</h2>
+            <p>De la prima măsurătoare până la ultimul șurub strâns, ne ocupăm de tot procesul.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">📐</div>
+                <h3>Măsurători & Consultanță</h3>
+                <p>Ne deplasăm direct la locația ta pentru preluarea exactă a dimensiunilor și oferim sfaturi tehnice.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🖥️</div>
+                <h3>Proiectare 3D</h3>
+                <p>Vizualizezi exact cum va arăta mobilierul înainte de a intra în producție.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">⚙️</div>
+                <h3>Producție Custom</h3>
+                <p>Utiizăm materiale premium (Blum, Hettich) și utilaje de înaltă precizie pentru un finisaj impecabil.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚚</div>
+                <h3>Transport & Montaj</h3>
+                <p>Livrăm în siguranță și montăm curat, rapid și profesionist tot mobilierul creat.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produse Section -->
+    <section class="container" id="produse" style="padding-top: 0;">
+        <div class="section-header">
+            <h2>Categorii de Mobilier</h2>
+            <p>Alege categoria dorită și cere o estimare de preț gratuită!</p>
+        </div>
+        <div class="products-grid">
+            
+            <!-- Bucatarii -->
+            <div class="product-card">
+                <div class="product-header card-bg-1">
+                    <h3>Bucătării la Comandă</h3>
+                </div>
+                <div class="product-body">
+                    <ul class="product-features">
+                        <li>MDF Vopsit sau Înfoliat</li>
+                        <li>Sisteme cu amortizare Blum</li>
+                        <li>Blaturi termorezistente</li>
+                        <li>Iluminare LED integrată</li>
+                    </ul>
+                    <button class="card-action-btn" onclick="openModal('Mobilier Bucatarie')">Cere Cotație Preț</button>
+                </div>
+            </div>
+
+            <!-- Dormitoare -->
+            <div class="product-card">
+                <div class="product-header card-bg-2">
+                    <h3>Dressing & Dormitor</h3>
+                </div>
+                <div class="product-body">
+                    <ul class="product-features">
+                        <li>Uși glisante silențioase</li>
+                        <li>Oglinzi & Profile Aluminiu</li>
+                        <li>Compartimentare inteligentă</li>
+                        <li>Paturi tapițate la comandă</li>
+                    </ul>
+                    <button class="card-action-btn" onclick="openModal('Mobilier Dormitor & Dressing')">Cere Cotație Preț</button>
+                </div>
+            </div>
+
+            <!-- Living -->
+            <div class="product-card">
+                <div class="product-header card-bg-3">
+                    <h3>Living & Comode</h3>
+                </div>
+                <div class="product-body">
+                    <ul class="product-features">
+                        <li>Design modern & minimalist</li>
+                        <li>Comode TV & Biblioteci</li>
+                        <li>Rafturi suspendate</li>
+                        <li>Inserții metalice și MDF</li>
+                    </ul>
+                    <button class="card-action-btn" onclick="openModal('Mobilier Living')">Cere Cotație Preț</button>
+                </div>
+            </div>
+
+            <!-- Birouri -->
+            <div class="product-card">
+                <div class="product-header card-bg-4">
+                    <h3>Birou & Commercial</h3>
+                </div>
+                <div class="product-body">
+                    <ul class="product-features">
+                        <li>Birouri ergonomice</li>
+                        <li>Recepții spații comerciale</li>
+                        <li>Dulapuri de arhivă durabile</li>
+                        <li>Management inteligent cabluri</li>
+                    </ul>
+                    <button class="card-action-btn" onclick="openModal('Mobilier Birou / Commercial')">Cere Cotație Preț</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact Box -->
+    <section class="container" id="contact" style="padding-top: 0;">
+        <div class="contact-box">
+            <h2>Hai Să Discutăm Despre Proiectul Tău!</h2>
+            <p>Lăsa-ne un mesaj sau apelează-ne direct pentru a stabili o întâlnire.</p>
+            <div class="hero-btns">
+                <button class="btn btn-primary" onclick="openModal('Solicitare Generala Website')">
+                    📩 Trimite Mesaj Online
+                </button>
+                <a href="tel:0700000000" class="btn btn-outline">
+                    📞 Sună Acum: 07xx xxx xxx
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 David Cos - Mobilă la Comandă. Toate drepturile rezervate.</p>
+        <p style="margin-top: 5px; opacity: 0.7;">Găzduit cu succes pe GitHub Pages.</p>
+    </footer>
+
+    <!-- Modal Formular Contact -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-title" id="modalTitle">Solicită Oferta</div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+                Completează datele de mai jos și te vom contacta în cel mai scurt timp!
+            </p>
+            <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                <input type="hidden" id="selectedService" value="">
+                <div class="form-group">
+                    <label for="userName">Numele Tău</label>
+                    <input type="text" id="userName" class="form-control" placeholder="ex: Ion Popescu" required>
+                </div>
+                <div class="form-group">
+                    <label for="userPhone">Număr de Telefon</label>
+                    <input type="tel" id="userPhone" class="form-control" placeholder="ex: 0722 123 456" required>
+                </div>
+                <div class="form-group">
+                    <label for="userMessage">Detalii Proiect (Opțional)</label>
+                    <textarea id="userMessage" class="form-control" rows="3" placeholder="Dimensiuni aproximative, preferințe culori, etc."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    🚀 Trimite Solicitarea
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toastNotification">
+        ✅ Mulțumim! Solicitarea a fost trimisă cu succes! Te vom sunat în curând.
+    </div>
+
+    <!-- JavaScript Interactive Code -->
+    <script>
+        function openModal(serviceName) {
+            document.getElementById('modalTitle').innerText = 'Solicită Oferta: ' + serviceName;
+            document.getElementById('selectedService').value = serviceName;
+            document.getElementById('modalOverlay').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').style.display = 'none';
+        }
+
+        // Închidere modal la click în afara lui
+        window.onclick = function(event) {
+            const modal = document.getElementById('modalOverlay');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            // Preluare date
+            const name = document.getElementById('userName').value;
+            const phone = document.getElementById('userPhone').value;
+            const service = document.getElementById('selectedService').value;
+
+            // Închidere modal & Resetare Formular
+            closeModal();
+            document.getElementById('contactForm').reset();
+
+            // Afișare Notificare Toast
+            const toast = document.getElementById('toastNotification');
+            toast.style.display = 'block';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
