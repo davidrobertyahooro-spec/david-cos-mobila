@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Cos - Mobilă la Comandă</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+            background-color: #f8fafc;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #1e293b;
+            background-color: #f8fafc;
+            line-height: 1.5;
+            padding: 0;
+        }
+        
+        /* Navigation Bar Mockup */
+        .navbar {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 15px 30px;
+            display: block;
+            border-bottom: 3px solid #3b82f6;
+        }
+        .nav-logo {
+            font-size: 20pt;
+            font-weight: bold;
+            color: #ffffff;
+            float: left;
+        }
+        .nav-menu {
+            float: right;
+            margin-top: 5px;
+        }
+        .nav-item {
+            display: inline;
+            margin-left: 20px;
+            font-size: 10pt;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .nav-item.active {
+            color: #3b82f6;
+            font-weight: bold;
+        }
+        .clear {
+            clear: both;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background-color: #1e293b;
+            color: #ffffff;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 24pt;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+        .hero p {
+            font-size: 12pt;
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #3b82f6;
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 10pt;
+            text-decoration: none;
+        }
+
+        /* Container & Sections */
+        .container {
+            padding: 30px;
+        }
+        
+        .section-title {
+            font-size: 16pt;
+            color: #0f172a;
+            margin-bottom: 15px;
+            border-left: 4px solid #3b82f6;
+            padding-left: 10px;
+        }
+
+        .about-text {
+            font-size: 10.5pt;
+            color: #475569;
+            margin-bottom: 25px;
+        }
+
+        /* Services Grid using Table layout for WeasyPrint compatibility */
+        .grid-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 15px;
+            margin-left: -15px;
+            margin-right: -15px;
+            margin-bottom: 20px;
+        }
+        .service-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 15px;
+            vertical-align: top;
+            width: 50%;
+        }
+        .service-card h3 {
+            font-size: 12pt;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        .service-card p {
+            font-size: 9.5pt;
+            color: #64748b;
+        }
+
+        /* Data Table */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 30px;
+        }
+        .data-table th {
+            background-color: #0f172a;
+            color: #ffffff;
+            text-align: left;
+            padding: 10px 12px;
+            font-size: 10pt;
+        }
+        .data-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 9.5pt;
+            color: #334155;
+        }
+        .data-table tr:nth-child(even) {
+            background-color: #f1f5f9;
+        }
+
+        /* Features List */
+        .features-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        .features-list li {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            font-size: 10pt;
+            color: #334155;
+        }
+        .features-list strong {
+            color: #2563eb;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #0f172a;
+            color: #ffffff;
+            text-align: center;
+            padding: 25px 30px;
+            margin-top: 20px;
+        }
+        .footer h3 {
+            font-size: 14pt;
+            margin-bottom: 8px;
+        }
+        .footer p {
+            font-size: 10pt;
+            color: #94a3b8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <div class="navbar">
+        <div class="nav-logo">DAVID COS</div>
+        <div class="nav-menu">
+            <span class="nav-item active">Acasă</span>
+            <span class="nav-item">Despre Noi</span>
+            <span class="nav-item">Servicii</span>
+            <span class="nav-item">Portofoliu</span>
+            <span class="nav-item">Contact</span>
+        </div>
+        <div class="clear"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <h1>Mobilă la Comandă Premium</h1>
+        <p>Transformăm spațiul tău cu piese de mobilier unice, executate din PAL, MDF și lemn masiv la cele mai înalte standarde.</p>
+        <div class="btn">Cere o Ofertă Gratuită</div>
+    </div>
+
+    <div class="container">
+        <!-- Despre Noi -->
+        <div class="section-title">Despre David Cos</div>
+        <p class="about-text">
+            Suntem o echipă dedicată creației de mobilier personalizat. Combinăm funcționalitatea inteligentă cu estetica modernă pentru a furniza soluții durabile și elegante în căminul sau biroul tău.
+        </p>
+
+        <!-- Servicii -->
+        <div class="section-title">Serviciile Noastre</div>
+        <table class="grid-table">
+            <tr>
+                <td class="service-card">
+                    <h3>📐 Consultanță & Măsurători</h3>
+                    <p>Ne deplasăm la locația ta pentru preluarea exactă a dimensiunilor și analizarea spațiului.</p>
+                </td>
+                <td class="service-card">
+                    <h3>🖥️ Proiectare 3D</h3>
+                    <p>Vizualizezi exact cum va arăta mobilierul tău înainte de a începe producția.</p>
+                </td>
+            </tr>
+            <tr>
+                <td class="service-card">
+                    <h3>🛠️ Producție Custom</h3>
+                    <p>Executăm mobilierul cu echipamente de precizie și feronerie de top (Blum, Hettich).</p>
+                </td>
+                <td class="service-card">
+                    <h3>🚚 Transport & Montaj</h3>
+                    <p>Livrăm în siguranță și montăm profesionist mobilierul direct în locuința ta.</p>
+                </td>
+            </tr>
+        </table>
+
+        <!-- Oferta Mobilier -->
+        <div class="section-title">Categorii de Mobilier</div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Tip Mobilier</th>
+                    <th>Materiale Utilizate</th>
+                    <th>Caracteristici</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Bucătării</strong></td>
+                    <td>MDF Înfoliat / Vopsit, Blaturi Termorezistente</td>
+                    <td>Amortizoare, sertare inteligente, organizare optimă.</td>
+                </tr>
+                <tr>
+                    <td><strong>Dormitoare & Dressing-uri</strong></td>
+                    <td>PAL, Oglinzi, Profile Aluminiu</td>
+                    <td>Uși glisante, sistem de iluminare LED integrat.</td>
+                </tr>
+                <tr>
+                    <td><strong>Living & Comode</strong></td>
+                    <td>MDF, Lemn Masiv, Cadre Metalice</td>
+                    <td>Design minimalist, finisaje de înaltă calitate.</td>
+                </tr>
+                <tr>
+                    <td><strong>Birouri & Commercial</strong></td>
+                    <td>PAL / MDF rezistent la uzură</td>
+                    <td>Ergonomie ridicată, spații pentru cablaje.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- De Ce Noi -->
+        <div class="section-title">De Ce Să Alegi David Cos?</div>
+        <ul class="features-list">
+            <li>✔ <strong>Personalizare 100%:</strong> Fiecare proiect este croit exact după cerințele tale.</li>
+            <li>✔ <strong>Materiale de Top:</strong> Utilizăm doar PAL și MDF certificat, de înaltă densitate.</li>
+            <li>✔ <strong>Respectarea Termenelor:</strong> Ne asumăm prin contract data exactă de livrare.</li>
+        </ul>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <h3>Ești pregătit să începi proiectul?</h3>
+        <p>Contactează-ne astăzi pentru consultanță gratuită!</p>
+        <p style="margin-top: 10px; color: #ffffff; font-weight: bold;">Telefon: 07xx xxx xxx | Email: contact@davidcos-mobila.ro</p>
+    </div>
+
+</body>
+</html>
